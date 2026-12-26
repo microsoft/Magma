@@ -6,12 +6,12 @@ from magma.image_processing_magma import MagmaImageProcessor
 from magma.processing_magma import MagmaProcessor
 from magma.modeling_magma import MagmaForConditionalGeneration
 
-def get_magma_model(model_name):
+def get_magma_model(model_name, device_map="cuda", attn_implementation="flash_attention_2"):
     processor = MagmaProcessor.from_pretrained(model_name, trust_remote_code=True) 
     magma = MagmaForConditionalGeneration.from_pretrained(model_name,
-        device_map="cuda", 
+        device_map=device_map, 
         low_cpu_mem_usage=True,        
-        attn_implementation="flash_attention_2",  
+        attn_implementation=attn_implementation,  
         torch_dtype=torch.bfloat16,
         trust_remote_code=True,
         use_cache=True,
