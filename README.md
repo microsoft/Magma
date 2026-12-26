@@ -522,7 +522,7 @@ Q: What is the title of the post?
 We also built a gaming agent demo. You can run the following command to start the demo:
 
 ```bash
-python agents/gaming_agent/app.py
+python agents/game_agent/app.py
 ```
 
 Once the demo is run, you can see a robot proactively collecting the green blocks. 
